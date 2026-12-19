@@ -1,0 +1,35 @@
+name: Lab 5 check
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lab5-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 matplotlib==3.10.3 scikit-learn==1.6.1
+      - run: |
+          cd Lab5AI
+          python laba5.py
+          test -s comparison.png && test -s clusters.png
+          cat experiments.csv profiles.csv
+          tail -n +2 customers.csv | cut -d, -f9 | paste -sd, -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab5-results
+          path: |
+            Lab5AI/*.png
+            Lab5AI/experiments.csv
+            Lab5AI/customers.csv
+            Lab5AI/profiles.csv
