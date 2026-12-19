@@ -1,0 +1,20 @@
+name: Digits coursework
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/digits-course.yml']
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 pandas==2.2.3 matplotlib==3.10.3 python-docx==1.2.0 pymupdf
+      - run: python CourseAI/experiment.py
