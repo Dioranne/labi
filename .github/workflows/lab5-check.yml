@@ -23,6 +23,13 @@ jobs:
           cd Lab5AI
           python laba5.py
           test -s comparison.png && test -s clusters.png
+          mkdir -p "$RUNNER_TEMP/browser"
+          cp laba5.py "$RUNNER_TEMP/browser/"
+          (cd "$RUNNER_TEMP/browser" && python -c "exec(open('laba5.py', encoding='utf-8').read(), {'__name__': '__main__'})")
+          for file in wholesale.csv customers.csv profiles.csv experiments.csv; do
+            cmp "$file" "$RUNNER_TEMP/browser/$file"
+          done
+          test -s "$RUNNER_TEMP/browser/comparison.png" && test -s "$RUNNER_TEMP/browser/clusters.png"
           cat experiments.csv profiles.csv
           tail -n +2 customers.csv | cut -d, -f9 | paste -sd, -
       - uses: actions/upload-artifact@v4
