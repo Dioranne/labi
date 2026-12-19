@@ -155,7 +155,7 @@ def body(num,data,shrink):
 
 def listing():
     for path,start,bounds,names in [
-        ('experiment.py',31,[0,26,48,81,102,121,144,180],
+        ('experiment.py',31,[0,26,48,81,102,122,145,181],
          ['Настройки и загрузка данных','Проверка данных и разделение по классам','Структура сети и прямой проход','Обратное распространение','Численная проверка','Цикл обучения','Выбор и тестирование модели']),
         ('figures.py',38,[0,32,61,82],['Подготовка изображений','Активации и градиенты','Метрики и матрица ошибок'])]:
         code=Path(path).read_text().splitlines()
@@ -179,6 +179,12 @@ assert cm.sum()==1797 and cm.trace()==1705
 assert pd.read_csv('history.csv').shape[0]==936
 assert np.allclose(np.load('probabilities.npy').sum(1),1)
 assert abs(stats['mean'].max()-0.98245614)<1e-6
+error=float(Path('check.txt').read_text())
+assert error<1e-5
+pages[13]=pages[13].replace('{error}',format(error*1e10,'.2f').replace('.',',')+' · 10⁻¹⁰')
+r=stats[(stats['mode']=='relu-He') & (stats.depth==10)].iloc[0].r25
+pages[18]=pages[18].replace('{r25}',format(r,'.4f').replace('.',','))
+assert '{error}' not in pages[13] and '{r25}' not in pages[18]
 sizes={}
 for attempt in range(5):
     doc=Document()

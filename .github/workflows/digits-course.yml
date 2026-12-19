@@ -1,4 +1,4 @@
-name: Digits coursework
+name: Digits coursework and consistency check
 on:
   push:
     branches: [main]
@@ -30,6 +30,7 @@ jobs:
           path: |
             CourseAI/Kursovaya_Kriushinskiy_DM.docx
             CourseAI/Kursovaya_Kriushinskiy_DM.pdf
+            CourseAI/check.txt
             CourseAI/summary.csv
             CourseAI/confusion.csv
             CourseAI/history.csv
@@ -47,6 +48,6 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add CourseAI/Kursovaya_Kriushinskiy_DM.{docx,pdf} CourseAI/{summary,confusion,history}.csv
+          git add CourseAI/Kursovaya_Kriushinskiy_DM.{docx,pdf} CourseAI/{summary,confusion,history}.csv CourseAI/check.txt
           git commit -m "Добавить курсовую работу, PDF и журнал измерений" || exit 0
           git push origin HEAD:main

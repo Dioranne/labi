@@ -116,6 +116,7 @@ def check(x, y):
             net.w[i][pos] = old
             errors.append(abs((hi-lo)/(2*h) - g[pos]))
     print('CHECK', max(errors), flush=True)
+    Path('check.txt').write_text(str(max(errors)))
     assert max(errors) < 1e-5
 
 
