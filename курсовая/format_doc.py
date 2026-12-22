@@ -36,6 +36,8 @@ def format_doc(doc):
         for run in root.iter(qn('w:r')):
             normalize(run.get_or_add_rPr())
     for a in doc.paragraphs:
+        if a.text=='_'*73:
+            a.runs[0].text='_'*66
         if a.paragraph_format.line_spacing and a.paragraph_format.line_spacing==Pt(14):
             a.paragraph_format.line_spacing=Pt(16)
     doc.save(str(BASE)+'.docx')

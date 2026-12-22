@@ -1,4 +1,4 @@
-name: Format coursework
+name: Format coursework and verify pagination
 on:
   push:
     branches: [main]
