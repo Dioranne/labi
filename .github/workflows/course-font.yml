@@ -23,13 +23,14 @@ jobs:
           if (!(Test-Path 'C:\Program Files\LibreOffice\program\soffice.com')) {
             choco install libreoffice-fresh -y --no-progress
           }
-      - run: python курсовая/format_doc.py
+      - run: Copy-Item курсовая/Kursovaya_Kriushinskiy_DM.docx Материалы_проекта/
+      - run: python Материалы_проекта/format_doc.py
       - uses: actions/upload-artifact@v4
         with:
           name: updated-course
           path: |
-            курсовая/Kursovaya_Kriushinskiy_DM.docx
-            курсовая/Kursovaya_Kriushinskiy_DM.pdf
+            Материалы_проекта/Kursovaya_Kriushinskiy_DM.docx
+            Материалы_проекта/Kursovaya_Kriushinskiy_DM.pdf
   publish:
     needs: format
     permissions:
@@ -40,10 +41,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: updated-course
-          path: курсовая
+          path: Материалы_проекта
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add курсовая/Kursovaya_Kriushinskiy_DM.{docx,pdf}
+          mv Материалы_проекта/Kursovaya_Kriushinskiy_DM.docx курсовая/Kursovaya_Kriushinskiy_DM.docx
+          git add курсовая/Kursovaya_Kriushinskiy_DM.docx Материалы_проекта/Kursovaya_Kriushinskiy_DM.pdf
           git commit -m "Заменить Word и PDF курсовой на версию Times New Roman 13 пт" || exit 0
           git push origin HEAD:main

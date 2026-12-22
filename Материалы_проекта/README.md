@@ -2,7 +2,7 @@
 
 Криушинский Д.М. · УПАСбд-41 · 09.03.03 «Прикладная информатика» · УлГТУ, 2026
 
-[Курсовая работа в Word](Kursovaya_Kriushinskiy_DM.docx) · [PDF для печати](Kursovaya_Kriushinskiy_DM.pdf)
+[Курсовая работа в Word](../курсовая/Kursovaya_Kriushinskiy_DM.docx) · [PDF для печати](Kursovaya_Kriushinskiy_DM.pdf)
 
 ## Эксперимент
 
