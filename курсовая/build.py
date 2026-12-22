@@ -200,7 +200,7 @@ for attempt in range(5):
     sec.different_first_page_header_footer=True
     normal=doc.styles['Normal']
     normal.font.name='Times New Roman'
-    normal.font.size=Pt(14)
+    normal.font.size=Pt(13)
     foot=sec.footer.paragraphs[0]
     foot.alignment=1
     field=OxmlElement('w:fldSimple')
@@ -211,7 +211,8 @@ for attempt in range(5):
     for i,chunk in enumerate(pages,5):
         body(i,chunk,sizes.get(i,0))
     listing()
-    doc.save(base+'.docx')
+    from format_doc import format_doc
+    format_doc(doc)
     subprocess.run(['libreoffice','--headless','--convert-to','pdf',base+'.docx'],check=True)
     with fitz.open(base+'.pdf') as pdf:
         raw=[page.get_text() for page in pdf]
