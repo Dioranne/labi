@@ -107,3 +107,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Источник данных
+# Oguz Akbilgic (2013). [Istanbul Stock Exchange, UCI](https://doi.org/10.24432/C54P4J). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Копия CSV](https://github.com/rtaormina/ELM_MatlabClass/blob/e98aef8d9115b485670f3f670be43e4acb7d37b0/data_akbilgic.csv). Даты приведены к формату ГГГГ-ММ-ДД, одноимённые колонки ISE получили обозначения валют.

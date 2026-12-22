@@ -201,3 +201,6 @@ B6ua7Q//B2OQ8wk=
 
 if __name__ == "__main__":
     main()
+
+# Источник данных
+# Cardoso, M. (2013). [Wholesale customers, UCI Machine Learning Repository](https://doi.org/10.24432/C5030X). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Копия CSV](https://github.com/xubo245/SparkLearning/blob/8f827dc14f74a121d5370a49df1d3d66ef7ceb16/file/data/mllib/input/kmeans/Wholesale%20customers%20data.csv). Для локального запуска файл переименован в wholesale.csv.

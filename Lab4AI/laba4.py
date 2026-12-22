@@ -135,3 +135,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Источник данных
+# Mohammad, R. & McCluskey, L. (2012). [Phishing Websites, UCI](https://doi.org/10.24432/C51W2X). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Копия ARFF](https://github.com/LinjianLi/bayesian-network/tree/bd5dc4b586da279a7464b8e238990fea1a34d43b/data/dataset/Phishing). Части 1/10 и 9/10 объединены и преобразованы в CSV. Метки и значения признаков сохранены.
